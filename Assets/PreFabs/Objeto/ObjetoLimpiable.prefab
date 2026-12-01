@@ -11,10 +11,9 @@ GameObject:
   - component: {fileID: 8714821626901197415}
   - component: {fileID: 5097007896621327247}
   - component: {fileID: 3880694388259845994}
-  - component: {fileID: -1018603665469481574}
-  - component: {fileID: -8969184826303603880}
   - component: {fileID: 8143247770861446878}
   - component: {fileID: 7275573977395961482}
+  - component: {fileID: -4071665108078694721}
   m_Layer: 0
   m_Name: ObjetoLimpiable
   m_TagString: Untagged
@@ -124,57 +123,6 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
---- !u!114 &-1018603665469481574
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6464042071699567167}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0130b71eb19a3884e9ee3c5ee0077601, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObjectInteraction
-  ShowTopMostFoldoutHeaderGroup: 1
-  objectName: Suelo sucio
-  reqIsLadron: 0
-  requiredRole: 0
-  successDialog: "\xA1Mira como blilla ese suelo!"
-  failDialog: "No sab\xE9s c\xF3mo hacel este tlabajo."
-  interactionTime: 4
-  objectSpriteRenderer: {fileID: 0}
-  successColor: {r: 0, g: 1, b: 0, a: 1}
-  failColor: {r: 1, g: 0, b: 0, a: 1}
-  isCompleted:
-    UpdateTraits:
-      MinSecondsBetweenUpdates: 0
-      MaxSecondsBetweenUpdates: 0
-    m_InternalValue: 0
---- !u!114 &-8969184826303603880
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6464042071699567167}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 435bcf77a66a4634c823facf4d519750, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StealableObject
-  ShowTopMostFoldoutHeaderGroup: 1
-  objectName: Objeto Interactivo
-  baseInteractionTime: 5
-  objectSpriteRenderer: {fileID: 0}
-  successColor: {r: 0, g: 1, b: 0, a: 1}
-  failColor: {r: 1, g: 0, b: 0, a: 1}
-  isCompleted:
-    UpdateTraits:
-      MinSecondsBetweenUpdates: 0
-      MaxSecondsBetweenUpdates: 0
-    m_InternalValue: 0
-  stealExtraTime: 2
 --- !u!60 &8143247770861446878
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -277,3 +225,27 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0.1125889, y: -0.13930899}
   m_Radius: 4.2302046
+--- !u!114 &-4071665108078694721
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6464042071699567167}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 846a1ce3572a1694e9c605ed3ef3a043, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EmployeeTask
+  ShowTopMostFoldoutHeaderGroup: 1
+  objectName: Objeto Interactivo
+  baseInteractionTime: 4
+  objectSpriteRenderer: {fileID: 0}
+  successColor: {r: 0, g: 1, b: 0, a: 1}
+  failColor: {r: 1, g: 0, b: 0, a: 1}
+  isCompleted:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
+  requiredRole: 0
