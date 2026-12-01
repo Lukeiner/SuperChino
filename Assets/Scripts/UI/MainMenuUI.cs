@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
@@ -21,6 +22,8 @@ public class MainMenuUI : MonoBehaviour
     private Button backCreditsButton;
 
     private Slider volumeSlider;
+    private VisualElement cartelSalir;   // cartel chino de la columna: se sacude antes de salir
+    private bool saliendo;
     private MenuAnimaciones animaciones; // hace el zoom a la radio
 
     private void OnEnable()
@@ -40,11 +43,12 @@ public class MainMenuUI : MonoBehaviour
         backCreditsButton = Find<Button>(root, "backCreditsButton");
 
         volumeSlider = Find<Slider>(root, "volumeSlider");
+        cartelSalir = root.Q<VisualElement>("CartelSalir");
 
         Hook(playButton, PlayGame);
         Hook(optionsButton, OpenOptions);
         Hook(creditsButton, OpenCredits);
-        Hook(quitButton, QuitGame);
+        Hook(quitButton, TocarSalir);
         Hook(backOptionsButton, CloseOptions);
         Hook(backCreditsButton, CloseCredits);
 
@@ -68,7 +72,7 @@ public class MainMenuUI : MonoBehaviour
         Unhook(playButton, PlayGame);
         Unhook(optionsButton, OpenOptions);
         Unhook(creditsButton, OpenCredits);
-        Unhook(quitButton, QuitGame);
+        Unhook(quitButton, TocarSalir);
         Unhook(backOptionsButton, CloseOptions);
         Unhook(backCreditsButton, CloseCredits);
 
@@ -84,6 +88,31 @@ public class MainMenuUI : MonoBehaviour
         // Con MenuAnimaciones: zoom a la puerta y transicion a negro antes de cargar la escena
         if (animaciones != null) animaciones.EntrarAPuerta(() => SceneManager.LoadScene(IdCodeScene));
         else SceneManager.LoadScene(IdCodeScene);
+    }
+
+    // Al tocar la zona de SALIR: el cartel se sacude (balanceo que se va frenando) y despues se cierra el juego
+    private void TocarSalir()
+    {
+        if (saliendo) return;
+        saliendo = true;
+        StartCoroutine(SacudirYSalir());
+    }
+
+    private IEnumerator SacudirYSalir()
+    {
+        const float duracion = 0.6f;   // segundos que se sacude
+        const float angulo = 8f;       // grados del primer golpe
+        const float velocidad = 28f;   // que tan rapido va y viene
+        const float frenado = 5f;      // que tan rapido se calma
+        for (float t = 0f; t < duracion; t += Time.unscaledDeltaTime)
+        {
+            float giro = angulo * Mathf.Exp(-frenado * t) * Mathf.Sin(velocidad * t);
+            if (cartelSalir != null) cartelSalir.style.rotate = new Rotate(new Angle(giro, AngleUnit.Degree));
+            yield return null;
+        }
+        if (cartelSalir != null) cartelSalir.style.rotate = new Rotate(new Angle(0f, AngleUnit.Degree));
+        saliendo = false;
+        QuitGame();
     }
 
     public void QuitGame()

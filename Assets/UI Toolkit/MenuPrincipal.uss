@@ -28,6 +28,10 @@
 .tv    { left: 1553px; top: 688px;  width: 403px; height: 312px; background-image: url("../Sprites/Menu/tv.png"); }
 .radio { left: 534px;  top: 1045px; width: 432px; height: 300px; background-image: url("../Sprites/Menu/radio.png"); }
 
+/* Cartel chino de SALIR atornillado en la columna derecha (negro laqueado y dorado). La imagen trae la sombra.
+   transform-origin arriba: el script lo sacude desde el tornillo de arriba cuando lo tocan. */
+.cartel-salir { left: 2064px; top: 855px; width: 94px; height: 330px; background-image: url("../Sprites/Menu/cartel_salir.png"); transform-origin: 46% 7%; }
+
 /* Brillo de las pantallas (el script le cambia la opacidad para el parpadeo) */
 .tv-luz    { position: absolute; left: 1585px; top: 717px;  width: 338px; height: 209px; border-radius: 6px; background-color: rgba(191, 255, 226, 0.16); }
 .radio-luz { position: absolute; left: 587px;  top: 1139px; width: 326px; height: 86px;  border-radius: 8px; background-color: rgba(143, 240, 200, 0.16); }
@@ -60,7 +64,7 @@
 .zona-jugar    { left: 1057px; top: 606px;  width: 397px; height: 653px; }
 .zona-opciones { left: 558px;  top: 1115px; width: 384px; height: 206px; border-radius: 29px; }   /* solo el cuerpo de la radio */
 .zona-creditos { left: 1516px; top: 640px;  width: 476px; height: 400px; }
-.zona-salir    { left: 2155px; top: 920px;  width: 407px; height: 392px; }
+.zona-salir    { left: 2050px; top: 845px;  width: 512px; height: 467px; }   /* el cartel de la columna + los tachos */
 
 /* =====================================================================
    PANTALLAS DE OPCIONES Y CREDITOS

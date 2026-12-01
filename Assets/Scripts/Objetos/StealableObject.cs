@@ -33,5 +33,11 @@ public class StealableObject : BaseInteractable
         {
             GameManager.Instance.NotifyItemStolen();
         }
+
+        //el server avisa a todos que hubo un robo.
+        if (AlarmaRobo.Instance != null)
+        {
+            AlarmaRobo.Instance.AvisarRobo();
+        }
     }
 }
