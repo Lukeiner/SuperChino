@@ -14,6 +14,10 @@ public class RoundUI : MonoBehaviour
         if (RoundManager.Instance != null)
         {
             SubscribeToNetworkVariables();
+            if (RoundManager.Instance.currentGameState.Value == RoundManager.GameState.WaitingToStart)
+            {
+                AdsManager.Instance?.ShowInterstitialAd();
+            }
         }
     }
 

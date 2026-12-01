@@ -87,6 +87,9 @@ public class RoundManager : NetworkBehaviour
         ShowRoleCardRpc();
         yield return new WaitForSeconds(roleCardDuration);
 
+        currentGameState.Value = GameState.WaitingToStart;
+        yield return new WaitForSeconds(5f);
+
         while (currentRound.Value <= totalRounds.Value)
         {
             // FASE DE TAREAS / ROBO
