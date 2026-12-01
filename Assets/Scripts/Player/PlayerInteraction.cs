@@ -12,6 +12,44 @@ public class PlayerInteraction : NetworkBehaviour
 
     private BaseInteractable currentInteractable;
 
+    // El jugador de ESTA pantalla (el dueño). Lo usa el botón táctil de interactuar del HUD.
+    public static PlayerInteraction Local { get; private set; }
+
+    public override void OnNetworkSpawn()
+    {
+        if (IsOwner) Local = this;
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        if (Local == this) Local = null;
+    }
+
+    // ---- Para el botón táctil (BotonInteractuarUI) ----
+    public bool EnFaseDeTareas =>
+        RoundManager.Instance == null || RoundManager.Instance.currentGameState.Value == RoundManager.GameState.TaskPhase;
+
+    public bool Interactuando =>
+        playerController != null && playerController.currentState == PlayerController.PlayerState.Interacting;
+
+    // true si hay un objeto cerca que ESTE jugador puede usar (tarea de su rol, o robo si es ladrón)
+    public bool PuedeInteractuarAhora()
+    {
+        if (!EnFaseDeTareas || Interactuando) return false;
+        if (currentInteractable == null || currentInteractable.isCompleted.Value) return false;
+        return currentInteractable.CanPlayerInteract(playerIdentity);
+    }
+
+    // Lo mismo que apretar la tecla E
+    public void PresionarInteractuar()
+    {
+        if (!IsOwner || !EnFaseDeTareas || Interactuando) return;
+        if (currentInteractable != null && !currentInteractable.isCompleted.Value)
+        {
+            TryInteractWithCurrentObject();
+        }
+    }
+
     private void Awake()
     {
         if (playerIdentity == null) playerIdentity = GetComponent<PlayerIdentity>();
@@ -27,9 +65,9 @@ public class PlayerInteraction : NetworkBehaviour
             return;
         }
 
-        if (currentInteractable != null && !currentInteractable.isCompleted.Value && Input.GetKeyDown(interactKey))
+        if (Input.GetKeyDown(interactKey))
         {
-            TryInteractWithCurrentObject();
+            PresionarInteractuar();
         }
     }
 

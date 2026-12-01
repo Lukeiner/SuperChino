@@ -14,6 +14,7 @@
             </ui:VisualElement>
             <ui:VisualElement name="Radio" class="pieza radio" picking-mode="Ignore"/>
             <ui:VisualElement name="RadioLuz" class="radio-luz" picking-mode="Ignore"/>
+            <ui:VisualElement name="CartelSalir" class="pieza cartel-salir" picking-mode="Ignore"/>
             <ui:Label text="SUPER CHINO" name="TxtTitulo" class="txt txt-titulo" picking-mode="Ignore"/>
             <ui:Label text="SE BUSCA&#10;PERSONAL" name="TxtTV" class="txt txt-tv" picking-mode="Ignore"/>
             <ui:Label text="CREDITOS" name="TxtCreditos" class="txt txt-creditos" picking-mode="Ignore"/>
