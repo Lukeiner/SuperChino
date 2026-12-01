@@ -14,7 +14,6 @@ public class AdsManager : MonoBehaviour, IUnityAdsInitializationListener, IUnity
     [SerializeField] private bool testMode = true;
 
     private bool isAdLoaded = false;
-
     private void Awake()
     {
         if (Instance == null)
@@ -28,7 +27,6 @@ public class AdsManager : MonoBehaviour, IUnityAdsInitializationListener, IUnity
             Destroy(gameObject);
         }
     }
-
     private void OnDestroy()
     {
         if (Instance == this)
@@ -36,7 +34,6 @@ public class AdsManager : MonoBehaviour, IUnityAdsInitializationListener, IUnity
             Instance = null;
         }
     }
-
     public void InitializeAds()
     {
         if (Advertisement.isInitialized)
@@ -50,13 +47,11 @@ public class AdsManager : MonoBehaviour, IUnityAdsInitializationListener, IUnity
             Advertisement.Initialize(androidGameId, testMode, this);
         }
     }
-
     public void OnInitializationComplete()
     {
         Debug.Log("[ADS] Inicializado correctamente.");
         LoadInterstitialAd();
     }
-
     public void OnInitializationFailed(UnityAdsInitializationError error, string message)
     {
         Debug.LogError($"[ADS] Error al inicializar: {error} - {message}");
@@ -101,13 +96,13 @@ public class AdsManager : MonoBehaviour, IUnityAdsInitializationListener, IUnity
 
     public void OnUnityAdsShowComplete(string adUnitId, UnityAdsShowCompletionState showCompletionState)
     {
-        LoadInterstitialAd();
+        Invoke(nameof(LoadInterstitialAd), 0.5f);
         OnAdFinished?.Invoke();
     }
 
     public void OnUnityAdsShowFailure(string adUnitId, UnityAdsShowError error, string message)
     {
-        LoadInterstitialAd();
+        Invoke(nameof(LoadInterstitialAd), 0.5f);
         OnAdFinished?.Invoke();
     }
 
