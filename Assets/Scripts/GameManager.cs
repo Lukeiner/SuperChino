@@ -153,6 +153,17 @@ public class GameManager : NetworkBehaviour
     {
         Debug.Log($"<color=gold>[FIN DE LA PARTIDA]: ¡Ha ganado la facción {winningFaction}!</color>");
         // Diario de victoria/derrota. Espera un poco para que se vea antes el tablero con el resultado de la votacion.
+        if (CurrencyManager.Instance != null && NetworkManager.Singleton.LocalClient != null)
+        {
+            var localPlayer = NetworkManager.Singleton.LocalClient.PlayerObject;
+            if (localPlayer != null && localPlayer.TryGetComponent(out PlayerIdentity identity))
+            {
+                bool didIWin = (identity.CurrentFaction == winningFaction);
+                int reward = didIWin ? CurrencyManager.Instance.WinReward : CurrencyManager.Instance.LoseReward;
+
+                CurrencyManager.Instance.AddCoins(reward);
+            }
+        }
         StartCoroutine(MostrarDiario(winningFaction == Faction.Empleado));
     }
 

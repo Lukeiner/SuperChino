@@ -6,6 +6,7 @@ public abstract class BaseInteractable : NetworkBehaviour
     [Header("Configuración Base")]
     [SerializeField] protected string objectName = "Objeto Interactivo";
     [SerializeField] protected float baseInteractionTime = 4f;
+    [SerializeField] protected bool despawnOnComplete = true; //Esta variable la voy a aplicar solo para que no destruya automaticametne a los NPC's (Más que nada a las Karen's)
 
     [Header("Feedback Visual")]
     [SerializeField] protected SpriteRenderer objectSpriteRenderer;
@@ -63,10 +64,15 @@ public abstract class BaseInteractable : NetworkBehaviour
             {
                 // La tarea es válida. En lugar de cambiar color, la marcamos y destruimos.
                 isCompleted.Value = true;
-                Debug.Log($"[SERVIDOR] Despawnear {ObjectName}");
                 OnInteractionCompletedServer(playerIdentity);
-                // Le decimos a Netcode que borre este objeto de todas las pantallas
-                NetworkObject.Despawn(true);
+
+                if (despawnOnComplete) //Solo destruye si está marcado para despawnear al interactuar
+                {
+                    Debug.Log($"[SERVIDOR] Despawnear {ObjectName}");
+                    // Le decimos a Netcode que borre este objeto de todas las pantallas
+                    NetworkObject.Despawn(true);
+                }
+
             }
             else
             {

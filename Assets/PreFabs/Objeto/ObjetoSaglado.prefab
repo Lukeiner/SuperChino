@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 3137918733478328684}
   m_Layer: 0
   m_Name: ObjetoSaglado
-  m_TagString: Untagged
+  m_TagString: ObjetoSaglado
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

@@ -141,6 +141,7 @@ public class ObjectInteraction : NetworkBehaviour
         }
         else
         {
+            //Enviar señal al modulo de que es un libre
             Debug.Log($"[ÉXITO] Tarea realizada en '{objectName}'.");
         }
     }

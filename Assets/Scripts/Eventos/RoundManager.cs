@@ -83,12 +83,13 @@ public class RoundManager : NetworkBehaviour
         }
 
         // Pantalla de rol (credencial): todos ven quien son con los controles quietos y el reloj parado
+        currentGameState.Value = GameState.WaitingToStart;
         SetPlayerControlsRpc(false);
+        yield return new WaitForSeconds(6f);
         ShowRoleCardRpc();
         yield return new WaitForSeconds(roleCardDuration);
-
         currentGameState.Value = GameState.WaitingToStart;
-        yield return new WaitForSeconds(5f);
+        yield return new WaitForSeconds(1f);
 
         while (currentRound.Value <= totalRounds.Value)
         {

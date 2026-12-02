@@ -47,6 +47,14 @@ public class SpawnerModular : NetworkBehaviour
 
         GameObject nuevoObjeto = Instantiate(objetoPrefab, puntoElegido.position, puntoElegido.rotation);//Obtengo su netwokobject y lo instancio para que se replique en todos los clientes
         nuevoObjeto.GetComponent<NetworkObject>().Spawn();//Aqui hacemos que seactulicen en los clientes tambi�n
+
+        //Manda una señal al manager del Cliente para generar el bucle de spawn de cleintes
+        ManagerCliente cliente = nuevoObjeto.GetComponent<ManagerCliente>();
+        if (cliente != null)
+        {
+            cliente.Inicializar(this, puntoElegido);
+        }
+        
         puntosLibres.RemoveAt(indiceAleatorioDeSpawn); //Por ultimo aca eliminamos la posicion que estaba almacenada en el indice que nos di�
 
         cantidadDeObjetosSpawneadosActualmente++;//Vamos contando cuantos lugares se van ocupando
