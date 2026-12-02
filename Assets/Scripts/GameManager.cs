@@ -160,5 +160,12 @@ public class GameManager : NetworkBehaviour
     {
         yield return new WaitForSecondsRealtime(3.5f);
         if (DiarioUI.Instance != null) DiarioUI.Instance.Mostrar(ganaronEmpleados);
+
+        // monedas para la tienda: 10 por jugar y 20 mas si gano tu bando (se guardan en este celular)
+        PlayerIdentity yo = null;
+        if (NetworkManager.Singleton != null && NetworkManager.Singleton.LocalClient != null && NetworkManager.Singleton.LocalClient.PlayerObject != null)
+            yo = NetworkManager.Singleton.LocalClient.PlayerObject.GetComponent<PlayerIdentity>();
+        bool soyEmpleado = yo == null || yo.CurrentFaction == Faction.Empleado;
+        TiendaDatos.PremiarFinDePartida(soyEmpleado == ganaronEmpleados);
     }
 }

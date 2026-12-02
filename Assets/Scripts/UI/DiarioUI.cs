@@ -13,7 +13,6 @@ using UnityEngine.UIElements;
 ///     DiarioUI.Instance.Mostrar(false);  // el super fue saqueado (gana el ladron)
 /// Mostrar(...) se llama en cada cliente (por ejemplo desde NotifyGameEndClientRpc en GameManager).
 ///
-/// PARA PROBAR sin partida: en el Editor, con el juego en Play, tecla F5 = victoria, F6 = derrota, F7 = ocultar.
 /// Tambien se puede usar el menu contextual del componente (los tres "Probar ...").
 /// </summary>
 [RequireComponent(typeof(UIDocument))]
@@ -104,13 +103,6 @@ public class DiarioUI : MonoBehaviour
 
     private void Update()
     {
-        // Atajos de prueba: solo en el Editor y en builds de desarrollo
-        if (Debug.isDebugBuild)
-        {
-            if (Input.GetKeyDown(KeyCode.F5)) Mostrar(true);
-            if (Input.GetKeyDown(KeyCode.F6)) Mostrar(false);
-            if (Input.GetKeyDown(KeyCode.F7)) Ocultar();
-        }
         if (!animando) return;
 
         tiempo += Time.unscaledDeltaTime;
