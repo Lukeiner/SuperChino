@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: -4071665108078694721}
   m_Layer: 0
   m_Name: ObjetoLimpiable
-  m_TagString: Untagged
+  m_TagString: ObjetoLimpiable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
