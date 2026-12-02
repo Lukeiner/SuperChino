@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: -65671738885151373}
   - component: {fileID: 3361215198396240028}
   - component: {fileID: 5877262992846884440}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cliente 2
   m_TagString: Cliente
   m_Icon: {fileID: 0}
@@ -111,7 +111,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2791489085
+  GlobalObjectIdHash: 3191190255
   InScenePlacedSourceGlobalObjectIdHash: 526376927
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -203,7 +203,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MotorDeMovimientoModular
   ShowTopMostFoldoutHeaderGroup: 1
   velocidad: 5
-  distanciaDetencion: 0.1
+  distanciaDetencion: 0.4
+  offSetOrigenSensor: 0.8
+  distanciaSensor: 1.2
+  capaDelObjeto:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!114 &-65671738885151373
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -289,17 +294,17 @@ PolygonCollider2D:
       - {x: 0, y: -0.5}
       - {x: 0.15234375, y: -0.47265625}
       - {x: 0.29296875, y: -0.40234375}
-      - {x: -0.3328433, y: 0.057527542}
+      - {x: 0.40234375, y: -0.29296875}
       - {x: -0.45426857, y: 0.026950449}
-      - {x: -5.7215385, y: -0.2993685}
-      - {x: -5.7051764, y: 0.3306346}
+      - {x: 0.20541859, y: 0.012576461}
+      - {x: 0.31090832, y: -0.08529234}
       - {x: -0.47959805, y: 0.0019874573}
-      - {x: -0.40123224, y: 0.07925129}
+      - {x: 0.40234375, y: 0.29296875}
       - {x: 0.21396446, y: -0.060440063}
-      - {x: -0.44464207, y: 0.036805153}
-      - {x: -0.41214395, y: 0.03307247}
-      - {x: -0.4469738, y: 0.07768917}
-      - {x: -0.48025894, y: 0.011027336}
+      - {x: -5.266471, y: -0.22517776}
+      - {x: -5.295698, y: 0.33040524}
+      - {x: 0.44209003, y: -0.059090614}
+      - {x: 0.15234375, y: 0.47265625}
   m_UseDelaunayMesh: 1
 --- !u!58 &5877262992846884440
 CircleCollider2D:

@@ -111,7 +111,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2077618572
+  GlobalObjectIdHash: 526376927
   InScenePlacedSourceGlobalObjectIdHash: 526376927
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -204,6 +204,10 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   velocidad: 5
   distanciaDetencion: 0.1
+  distanciaSensor: 1.2
+  capaDelObjeto:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!114 &-65671738885151373
 MonoBehaviour:
   m_ObjectHideFlags: 0
