@@ -107,6 +107,13 @@ public class VotingUI : MonoBehaviour
         if (tablero != null) tablero.MostrarResultado(tipo, eliminatedId, Vivos());
     }
 
+    // Esconde la pantalla de "te echaron". La llama DiarioUI cuando aparece el diario,
+    // porque si no esa pantalla queda encima y tapa el boton de VOLVER AL MENU.
+    public void OcultarEliminado()
+    {
+        if (eliminatedPanel != null) eliminatedPanel.SetActive(false);
+    }
+
     public void ShowEliminatedGameOver()
     {
         isEliminated = true;

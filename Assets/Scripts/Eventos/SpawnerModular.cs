@@ -7,6 +7,10 @@ using UnityEngine;
 
 public class SpawnerModular : NetworkBehaviour
 {
+    // Si objetoPrefab es un objeto de la escena (como las Karen, que tienen la ruta de la escena),
+    // aca va el prefab (archivo) registrado en la red. Se instancia este y se le copia la ruta del de la escena.
+    // Si queda vacio, se usa objetoPrefab como siempre.
+    [SerializeField] private GameObject prefabDeRed;
     [SerializeField] private GameObject objetoPrefab;//Por aqui desde el inspector asigno que objetos ser�n los que spawnearan
     [SerializeField] private Transform[] puntosSpawn;//Aca desde el inspector asigno los puntos de spawn que yo determine desde la gerarquia
     [SerializeField] private int cantidadAlIniciar;//Aca es el lugar para poner desde el inspector cuantos objetos quiero que spawneen de entrada
@@ -45,16 +49,20 @@ public class SpawnerModular : NetworkBehaviour
 
         Transform puntoElegido = puntosLibres[indiceAleatorioDeSpawn];
 
-        GameObject nuevoObjeto = Instantiate(objetoPrefab, puntoElegido.position, puntoElegido.rotation);//Obtengo su netwokobject y lo instancio para que se replique en todos los clientes
-        nuevoObjeto.GetComponent<NetworkObject>().Spawn();//Aqui hacemos que seactulicen en los clientes tambi�n
+        GameObject molde = prefabDeRed != null ? prefabDeRed : objetoPrefab;
+        GameObject nuevoObjeto = Instantiate(molde, puntoElegido.position, puntoElegido.rotation);
 
-        //Manda una señal al manager del Cliente para generar el bucle de spawn de cleintes
+        // Le paso los datos al cliente ANTES de Spawn(), porque OnNetworkSpawn ya arranca a caminar
         ManagerCliente cliente = nuevoObjeto.GetComponent<ManagerCliente>();
         if (cliente != null)
         {
+            ManagerCliente original = objetoPrefab.GetComponent<ManagerCliente>();
+            if (prefabDeRed != null && original != null) cliente.CopiarRutaDe(original);
             cliente.Inicializar(this, puntoElegido);
         }
-        
+
+        nuevoObjeto.GetComponent<NetworkObject>().Spawn();//Aqui hacemos que se actualicen en los clientes tambien
+
         puntosLibres.RemoveAt(indiceAleatorioDeSpawn); //Por ultimo aca eliminamos la posicion que estaba almacenada en el indice que nos di�
 
         cantidadDeObjetosSpawneadosActualmente++;//Vamos contando cuantos lugares se van ocupando

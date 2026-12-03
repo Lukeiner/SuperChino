@@ -20,6 +20,12 @@ public class ManagerCliente : NetworkBehaviour
     //Propiedad publica para que otros componentes sepan si el cliente esta listo para ser atendido
     public bool EsperandoAtencion => esperandoAtencion;
 
+    // Copia la ruta de otro cliente (el de la escena). La usa SpawnerModular antes de hacer Spawn().
+    public void CopiarRutaDe(ManagerCliente otro)
+    {
+        if (otro != null && otro.puntosRuta != null) puntosRuta = (Transform[])otro.puntosRuta.Clone();
+    }
+
     //Metodo publico inizializador
     public void Inicializar(SpawnerModular spawner, Transform punto) 
     { 

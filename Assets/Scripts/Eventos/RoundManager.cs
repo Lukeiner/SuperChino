@@ -132,12 +132,15 @@ public class RoundManager : NetworkBehaviour
                     yield break;
                 }
             }
+            if (currentRound.Value >= totalRounds.Value) break; // era la ultima ronda: no pasamos a "3/2"
             currentRound.Value++;
             yield return new WaitForSeconds(3f);
         }
 
         // FIN DE LA PARTIDA
         currentGameState.Value = GameState.GameOver;
+        // Si se terminaron las rondas y nadie atrapo al ladron, el ladron se escapa y gana
+        if (GameManager.Instance != null) GameManager.Instance.FinPorRondas();
         Debug.Log("<color=orange>[ROUND MANAGER] Se completaron todas las rondas.</color>");
     }
 

@@ -75,6 +75,9 @@ public class DiarioUI : MonoBehaviour
     {
         if (root == null) return;
 
+        // si te habian echado, saco esa pantalla para que no tape el diario ni el boton
+        if (VotingUI.Instance != null) VotingUI.Instance.OcultarEliminado();
+
         // la imagen del diario cambia por clase de USS (Diario.uss)
         hoja.EnableInClassList("hoja-victoria", victoria);
         hoja.EnableInClassList("hoja-derrota", !victoria);

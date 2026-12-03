@@ -1415,6 +1415,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnerModular
   ShowTopMostFoldoutHeaderGroup: 1
+  prefabDeRed: {fileID: 3962724697657356206, guid: dff19f4cb6cda2c468c78398303060ee, type: 3}
   objetoPrefab: {fileID: 1675110836}
   puntosSpawn:
   - {fileID: 1516088627}
@@ -8004,6 +8005,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnerModular
   ShowTopMostFoldoutHeaderGroup: 1
+  prefabDeRed: {fileID: 3962724697657356206, guid: cf80c01fbc2556f4eb7ca49b73f2c0d9, type: 3}
   objetoPrefab: {fileID: 1142056006}
   puntosSpawn:
   - {fileID: 1313211230}

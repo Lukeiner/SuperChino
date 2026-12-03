@@ -123,6 +123,14 @@ public class GameManager : NetworkBehaviour
         // TODO: Agregar condición si los empleados completaron todas las tareas del mapa
     }
 
+    // Se terminaron todas las rondas y no atraparon al ladron: se escapo, gana el ladron.
+    // La llama RoundManager (solo en el servidor) al final del bucle de rondas.
+    public void FinPorRondas()
+    {
+        if (!IsServer || isGameOver.Value) return;
+        EndGameServerRpc(Faction.Ladron);
+    }
+
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
     public void TriggerVoterEliminationServerRpc(ulong eliminatedPlayerId, bool wasThief)
     {

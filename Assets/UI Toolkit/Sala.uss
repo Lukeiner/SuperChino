@@ -43,6 +43,7 @@
 .boton-rojo:hover    { background-color: rgba(0, 0, 0, 0); }
 .boton-rojo:active   { scale: 0.94 0.94; }
 .boton-rojo:disabled { opacity: 0.55; }
+.boton-ocupado       { opacity: 0.55; }   /* mientras espera la red */
 
 /* ---------- MENU LOBBY: las dos notas ---------- */
 .nota        { position: absolute; width: 600px; height: 470px; background-image: url("../Sprites/Sala/papel_idcode.png"); }

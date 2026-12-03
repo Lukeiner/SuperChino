@@ -443,7 +443,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MotorDeMovimientoModular
   ShowTopMostFoldoutHeaderGroup: 1
-  velocidad: 5
+  velocidad: 3
   distanciaDetencion: 0.4
   offSetOrigenSensor: 0.8
   distanciaSensor: 1.2

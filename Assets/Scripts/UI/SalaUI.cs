@@ -79,6 +79,8 @@ public class SalaUI : MonoBehaviour
         inputCodigo.RegisterValueChangedCallback(AlEscribirCodigo);
         inputCodigo.RegisterCallback<FocusInEvent>(_ => { escribiendo = true; DibujarCasillas(); });
         inputCodigo.RegisterCallback<FocusOutEvent>(_ => { escribiendo = false; DibujarCasillas(); });
+        // con Enter tambien se une (en la compu)
+        inputCodigo.RegisterCallback<KeyDownEvent>(e => { if (e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter) AlUnirse(); }, TrickleDown.TrickleDown);
 
         // avisos de la red (LobbyConnection)
         if (lobby != null)
@@ -290,11 +292,10 @@ public class SalaUI : MonoBehaviour
     // mientras espera la red, los botones se ponen medio transparentes y no se pueden tocar
     private void Ocupar(bool si)
     {
+        // No uso SetEnabled porque prender y apagar los botones a veces hacia que el proximo toque no cuente.
+        // Con la variable "ocupado" alcanza para que no hagan nada, y la clase los pone medio transparentes.
         ocupado = si;
-        crearSala.SetEnabled(!si);
-        unirse.SetEnabled(!si);
-        ready.SetEnabled(!si);
-        iniciar.SetEnabled(!si);
+        foreach (Button b in new[] { crearSala, unirse, ready, iniciar }) b.EnableInClassList("boton-ocupado", si);
     }
 
     // si la pantalla es mas chica que 1920x1080 (por ejemplo una tablet), achico todo para que entre
