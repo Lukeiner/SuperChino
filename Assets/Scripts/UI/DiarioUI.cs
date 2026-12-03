@@ -157,6 +157,10 @@ public class DiarioUI : MonoBehaviour
             NetworkManager.Singleton.Shutdown();
 
         SceneManager.LoadScene(IdCodeScene);
+
+        // Anuncio al terminar la partida, cuando ya no hay conexion que se pueda romper.
+        // AdsManager vive entre escenas (DontDestroyOnLoad), asi que sigue disponible.
+        AdsManager.Instance?.ShowInterstitialAd();
     }
 
     [ContextMenu("Probar victoria")] private void ProbarVictoria() { Mostrar(true); }

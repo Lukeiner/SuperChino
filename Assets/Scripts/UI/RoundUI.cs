@@ -14,10 +14,9 @@ public class RoundUI : MonoBehaviour
         if (RoundManager.Instance != null)
         {
             SubscribeToNetworkVariables();
-            if (RoundManager.Instance.currentGameState.Value == RoundManager.GameState.WaitingToStart)
-            {
-                AdsManager.Instance?.ShowInterstitialAd();
-            }
+            // El anuncio ya no se muestra aca: en Android pausa la app y, con la partida en red,
+            // desincroniza a todos (y si es el host, congela el servidor). Ahora se muestra al volver
+            // al menu, con la red ya cerrada (ver DiarioUI.VolverAlMenu).
         }
     }
 
