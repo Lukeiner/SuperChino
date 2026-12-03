@@ -150,3 +150,25 @@
     transition-duration: 0.15s;
 }
 .cred-boton:hover { background-color: rgb(255, 214, 107); color: rgb(6, 5, 12); }
+
+/* ---------------- TIENDA (la arma TiendaUI.cs) ---------------- */
+.zona-tienda   { left: 514px;  top: 640px;  width: 474px; height: 400px; }   /* ventana del gato de la suerte */
+.tienda { background-image: url("../Sprites/Tienda/piso_tienda.png"); -unity-background-scale-mode: scale-and-crop; background-color: rgb(214, 169, 112); }
+.tienda-txt { -unity-font-definition: url("../Fonts/ZCOOLQingKeHuangYou-Regular SDF.asset"); -unity-font-style: normal; }
+.tienda-volver   { background-image: url("../Sprites/Tienda/boton_volver.png"); }
+.tienda-cartel   { background-image: url("../Sprites/Tienda/cartel_tienda.png"); }
+.tienda-contador { background-image: url("../Sprites/Tienda/contador_monedas_fondo.png"); }
+.tienda-moneda   { background-image: url("../Sprites/Tienda/moneda.png"); }
+.tienda-gondola  { background-image: url("../Sprites/Tienda/gondola_tienda_pixel.png"); }
+.tienda-etiqueta      { background-image: url("../Sprites/Tienda/etiqueta_precio_pixel.png"); }
+.tienda-etiqueta-tuyo { background-image: url("../Sprites/Tienda/etiqueta_tuyo_pixel.png"); }
+.tienda-d0 { background-image: url("../Sprites/HUD/Reloj/reloj_digito_0.png"); }
+.tienda-d1 { background-image: url("../Sprites/HUD/Reloj/reloj_digito_1.png"); }
+.tienda-d2 { background-image: url("../Sprites/HUD/Reloj/reloj_digito_2.png"); }
+.tienda-d3 { background-image: url("../Sprites/HUD/Reloj/reloj_digito_3.png"); }
+.tienda-d4 { background-image: url("../Sprites/HUD/Reloj/reloj_digito_4.png"); }
+.tienda-d5 { background-image: url("../Sprites/HUD/Reloj/reloj_digito_5.png"); }
+.tienda-d6 { background-image: url("../Sprites/HUD/Reloj/reloj_digito_6.png"); }
+.tienda-d7 { background-image: url("../Sprites/HUD/Reloj/reloj_digito_7.png"); }
+.tienda-d8 { background-image: url("../Sprites/HUD/Reloj/reloj_digito_8.png"); }
+.tienda-d9 { background-image: url("../Sprites/HUD/Reloj/reloj_digito_9.png"); }

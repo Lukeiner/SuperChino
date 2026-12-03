@@ -153,6 +153,17 @@ public class GameManager : NetworkBehaviour
     {
         Debug.Log($"<color=gold>[FIN DE LA PARTIDA]: ¡Ha ganado la facción {winningFaction}!</color>");
         // Diario de victoria/derrota. Espera un poco para que se vea antes el tablero con el resultado de la votacion.
+        if (CurrencyManager.Instance != null && NetworkManager.Singleton.LocalClient != null)
+        {
+            var localPlayer = NetworkManager.Singleton.LocalClient.PlayerObject;
+            if (localPlayer != null && localPlayer.TryGetComponent(out PlayerIdentity identity))
+            {
+                bool didIWin = (identity.CurrentFaction == winningFaction);
+                int reward = didIWin ? CurrencyManager.Instance.WinReward : CurrencyManager.Instance.LoseReward;
+
+                CurrencyManager.Instance.AddCoins(reward);
+            }
+        }
         StartCoroutine(MostrarDiario(winningFaction == Faction.Empleado));
     }
 
@@ -160,5 +171,12 @@ public class GameManager : NetworkBehaviour
     {
         yield return new WaitForSecondsRealtime(3.5f);
         if (DiarioUI.Instance != null) DiarioUI.Instance.Mostrar(ganaronEmpleados);
+
+        // monedas para la tienda: 10 por jugar y 20 mas si gano tu bando (se guardan en este celular)
+        PlayerIdentity yo = null;
+        if (NetworkManager.Singleton != null && NetworkManager.Singleton.LocalClient != null && NetworkManager.Singleton.LocalClient.PlayerObject != null)
+            yo = NetworkManager.Singleton.LocalClient.PlayerObject.GetComponent<PlayerIdentity>();
+        bool soyEmpleado = yo == null || yo.CurrentFaction == Faction.Empleado;
+        TiendaDatos.PremiarFinDePartida(soyEmpleado == ganaronEmpleados);
     }
 }

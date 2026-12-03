@@ -26,9 +26,6 @@ public class CartelFaseUI : MonoBehaviour
     [Header("Posicion")]
     [SerializeField] private float alturaEscondido = -700f; // px hacia arriba cuando no se ve
 
-    [Header("Pruebas (solo en el editor / development build)")]
-    [SerializeField] private bool teclasDePrueba = true;    // F8 tareas, F9 debate, F10 fin de ronda
-
     private enum Etapa { Escondido, Bajando, Visible, Subiendo }
 
     private VisualElement cartel;
@@ -72,7 +69,6 @@ public class CartelFaseUI : MonoBehaviour
         if (cartel == null) return;
 
         RevisarFase();
-        if (teclasDePrueba && Debug.isDebugBuild) TeclasDePrueba();
         Animar(Time.unscaledDeltaTime);
     }
 
@@ -86,13 +82,6 @@ public class CartelFaseUI : MonoBehaviour
 
         ultimoEstado = (int)estado;
         Mostrar(estado);
-    }
-
-    private void TeclasDePrueba()
-    {
-        if (Input.GetKeyDown(KeyCode.F8)) Mostrar(RoundManager.GameState.TaskPhase);
-        if (Input.GetKeyDown(KeyCode.F9)) Mostrar(RoundManager.GameState.DebatePhase);
-        if (Input.GetKeyDown(KeyCode.F10)) Mostrar(RoundManager.GameState.RoundEnd);
     }
 
     private void Animar(float dt)

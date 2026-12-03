@@ -42,8 +42,6 @@ public class RolIdentidadUI : MonoBehaviour
     [SerializeField] private float velocidadBalanceo = 7f;
     [SerializeField] private float frenadoBalanceo = 1.6f;
 
-    [Header("Pruebas (solo en el editor / development build)")]
-    [SerializeField] private bool teclasDePrueba = true;    // F11 empleado, F12 ladron
 
     // medidas del dibujo, relativas al grupo (cinta + credencial)
     const float GrupoAncho = 281f, GrupoAlto = 558f;
@@ -73,12 +71,6 @@ public class RolIdentidadUI : MonoBehaviour
 
     private void Update()
     {
-        if (teclasDePrueba && (Application.isEditor || Debug.isDebugBuild))
-        {
-            if (Input.GetKeyDown(KeyCode.F11)) Mostrar(false, RoleType.Repositor, 0);
-            if (Input.GetKeyDown(KeyCode.F12)) Mostrar(true, RoleType.Cajero, 1);
-        }
-
         // Normalmente la abre el RoundManager (MostrarMiIdentidadAhora) apenas reparte los roles.
         // Si por algo no llego ese aviso, se muestra igual al arrancar la primera fase de tareas.
         RoundManager rm = RoundManager.Instance;

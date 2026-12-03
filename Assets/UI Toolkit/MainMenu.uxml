@@ -23,6 +23,7 @@
             <ui:Button name="settingsButton" class="zona zona-opciones"/>
             <ui:Button name="creditsButton" class="zona zona-creditos"/>
             <ui:Button name="quitButton" class="zona zona-salir"/>
+            <ui:Button name="shopButton" class="zona zona-tienda"/>
         </ui:VisualElement>
         <ui:VisualElement name="Fundido" class="fundido" picking-mode="Ignore"/>
     </ui:VisualElement>
@@ -61,6 +62,9 @@
             <ui:Label text="LEONARDO INES MEDINA" class="cred-linea cred-nombre"/>
             <ui:Label text="SONIDO Y MUSICA" class="cred-linea cred-rol"/>
             <ui:Label text="LUJAN HERNANDEZ" class="cred-linea cred-nombre"/>
+            <ui:Label text=" " class="cred-linea cred-espacio"/>
+            <ui:Label text="EMOJIS DE LA TIENDA" class="cred-linea cred-rol"/>
+            <ui:Label text="OPENMOJI.ORG (CC BY-SA 4.0)" class="cred-linea cred-nombre"/>
             <ui:Label text=" " class="cred-linea cred-espacio"/>
             <ui:Label text="GRACIAS POR JUGAR" class="cred-linea cred-gracias"/>
         </ui:VisualElement>

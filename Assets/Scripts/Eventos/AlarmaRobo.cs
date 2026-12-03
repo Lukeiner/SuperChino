@@ -58,9 +58,4 @@ public class AlarmaRobo : NetworkBehaviour
         estilo.alignment = TextAnchor.MiddleCenter;
         GUI.Label(new Rect(0, 0, Screen.width, Screen.height), texto, estilo);
     }
-    
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.F11)) StartCoroutine(MostrarAlarma()); // para probar si funciona
-    }
 }

@@ -20,7 +20,7 @@ public class EmojiWheelUI : MonoBehaviour
     [Header("Configuración de Animación")]
     [SerializeField] private float popupDuration = 0.15f;
 
-    [Header("Emojis (en orden: el primero a la derecha y sigue girando hacia arriba)")]
+    [Header("Emojis (en orden: el primero a la derecha y sigue girando hacia arriba). Al jugar se reemplazan por los que elegiste en la tienda (TiendaDatos)")]
     [SerializeField] private string[] emojis = { "alerta", "susto", "risa", "sospecha", "sombrero" };
 
     [Header("Tamaños (fraccion del tamaño de la rueda)")]
@@ -61,6 +61,9 @@ public class EmojiWheelUI : MonoBehaviour
             hijo.gameObject.SetActive(false);
 
         lado = Mathf.Min(wheelRectTransform.rect.width, wheelRectTransform.rect.height);
+
+        // los 5 emojis que el jugador eligio en la tienda
+        emojis = TiendaDatos.Rueda();
 
         Image fondo = wheelPanel.GetComponent<Image>();
         if (fondo != null)

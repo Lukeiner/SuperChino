@@ -20,6 +20,7 @@ public class MenuAnimaciones : MonoBehaviour
     [SerializeField] float zoomRadio = 3.2f;
     [SerializeField] float zoomTV = 3.4f;
     [SerializeField] float zoomPuerta = 3.0f;
+    [SerializeField] float zoomGato = 3.2f;
     [SerializeField] float duracionZoom = 0.7f;// segundos del acercamiento
     [SerializeField] float duracionFundido = 0.3f;// segundos que tarda en aparecer y desaparecer la pantalla nueva
 
@@ -32,9 +33,11 @@ public class MenuAnimaciones : MonoBehaviour
     static readonly Vector2 CentroRadio  = new Vector2(750f, 1218f);
     static readonly Vector2 CentroTV     = new Vector2(1754f, 830f);
     static readonly Vector2 CentroPuerta = new Vector2(1255f, 960f);
+    static readonly Vector2 CentroGato   = new Vector2(751f, 840f);   // ventana del gato de la suerte (tienda)
 
     static readonly Color VerdeRadio = new Color(15 / 255f, 31 / 255f, 27 / 255f);
     static readonly Color NegroEspacio = new Color(6 / 255f, 5 / 255f, 12 / 255f);
+    static readonly Color BeigePiso = new Color(214 / 255f, 169 / 255f, 112 / 255f);   // color del piso de la tienda
 
     VisualElement root, contenedor, escenario, fundido;
     VisualElement linternaIzq, linternaDer, cartel, gato, tvLuz, radioLuz;
@@ -134,6 +137,12 @@ public class MenuAnimaciones : MonoBehaviour
         Entrar(CentroTV, zoomTV, NegroEspacio, creditos, () => { tiempoCreditos = 0f; mostrarCreditos?.Invoke(); });
     public void SalirDeTV(Action mostrarMenu) =>
         Salir(CentroTV, zoomTV, NegroEspacio, creditos, mostrarMenu);
+
+    // Ventana del gato: zoom y aparece la tienda (la arma TiendaUI)
+    public void EntrarATienda(VisualElement pantalla, Action mostrarTienda) =>
+        Entrar(CentroGato, zoomGato, BeigePiso, pantalla, mostrarTienda);
+    public void SalirDeTienda(VisualElement pantalla, Action mostrarMenu) =>
+        Salir(CentroGato, zoomGato, BeigePiso, pantalla, mostrarMenu);
 
     // Puerta: zoom y transicion a negro, despues carga la escena
     public void EntrarAPuerta(Action cargarEscena) =>
