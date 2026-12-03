@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: -65671738885151373}
   - component: {fileID: 3361215198396240028}
   - component: {fileID: 5877262992846884440}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cliente
   m_TagString: Cliente
   m_Icon: {fileID: 0}
@@ -33,7 +33,7 @@ Transform:
   m_GameObject: {fileID: 3962724697657356206}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.43, y: 8.53, z: 0}
+  m_LocalPosition: {x: -1, y: 13.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -112,14 +112,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 526376927
+  GlobalObjectIdHash: 2077618572
   InScenePlacedSourceGlobalObjectIdHash: 526376927
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
-  m_InScenePlaced: 0
+  m_InScenePlaced: 1
   ActiveSceneSynchronization: 0
   SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
@@ -203,9 +203,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MotorDeMovimientoModular
   ShowTopMostFoldoutHeaderGroup: 1
-  velocidad: 5
-  distanciaDetencion: 0.1
-  offSetOrigenSensor: 0.4
+  velocidad: 4
+  distanciaDetencion: 0.4
+  offSetOrigenSensor: 0.8
   distanciaSensor: 1.2
   capaDelObjeto:
     serializedVersion: 2

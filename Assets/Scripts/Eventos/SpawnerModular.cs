@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using Unity.Netcode;
+using Unity.VisualScripting;
+
 //using Unity.Services.Authentication.Server;
 //using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
@@ -17,7 +19,7 @@ public class SpawnerModular : NetworkBehaviour
 
     public override void OnNetworkSpawn()//Hereda esta funci�n de NetworkBehaviour en lugar de Start()
     {
-        base.OnNetworkSpawn();//Ejecuta la l�gica de base del paquete NetworkBehaviour, Netcore registre el componente en la red correctamente
+        base.OnNetworkSpawn();//Ejecuta la logica de base del paquete NetworkBehaviour, Netcore registre el componente en la red correctamente
 
         if (!IsServer) return;//Aqui se consulta si es el servidor, si se trat de un cliente lo retournea asi no ejecuta el codico generando caos
 
@@ -46,10 +48,19 @@ public class SpawnerModular : NetworkBehaviour
         Transform puntoElegido = puntosLibres[indiceAleatorioDeSpawn];
 
         GameObject nuevoObjeto = Instantiate(objetoPrefab, puntoElegido.position, puntoElegido.rotation);//Obtengo su netwokobject y lo instancio para que se replique en todos los clientes
-        nuevoObjeto.GetComponentInChildren<NetworkObject>().Spawn();//Aqui hacemos que se actulicen en los clientes tambi�n | VER SI REALMENTE ES NECESARIO O ES SALTEABLE
-
         //Manda una señal al manager del Cliente para generar el bucle de spawn de cleintes
         ManagerCliente cliente = nuevoObjeto.GetComponentInChildren<ManagerCliente>();
+        if (cliente != null)
+        {
+            cliente.Inicializar(this, puntoElegido);
+        }
+
+        nuevoObjeto.GetComponentInChildren<NetworkObject>().Spawn();//Aqui hacemos que se actulicen en los clientes tambi�n | VER SI REALMENTE ES NECESARIO O ES SALTEABLE
+
+        puntosLibres.RemoveAt(indiceAleatorioDeSpawn);
+        cantidadDeObjetosSpawneadosActualmente++;
+
+        
         if (cliente != null)
         {
             cliente.Inicializar(this, puntoElegido);
@@ -76,7 +87,6 @@ public class SpawnerModular : NetworkBehaviour
         if (!IsServer) return;
 
         puntosLibres.Add(puntoADevolver);
-
         cantidadDeObjetosSpawneadosActualmente--;
 
     }

@@ -1,19 +1,19 @@
 using UnityEngine;
 using Unity.Netcode;
+using System.Linq;
+
 
 public class ManagerCliente : NetworkBehaviour
 {
     [Header("Referencias Modulares")]
     [SerializeField] private MotorDeMovimientoModular motor;
 
-    [Header("Configuración del Recorrido")]
-    [SerializeField] private Transform[] puntosRuta; //Aqui pongo lois puntos de la ruta de mi Cliente o mejor concoida como Karen la clietna frecuenta
-    // [0] = PuntoCaja, [1] = PuntoSalida
+    [Header("Tags de rutas")]
+    [SerializeField] private string tagCaja = "Caja1"; //Tag de las cajas es Caja1
+    [SerializeField] private string tagSalida = "Salida1"; //Tag de las salidas es Salida1
 
-    private int indicePuntoAcutal = 0;
+    //private int indicePuntoAcutal = 0;
     private bool esperandoAtencion = false;
-
-
     private SpawnerModular spawnerOrigen; 
     private Transform puntosSpawnAsignado;
 
@@ -23,91 +23,118 @@ public class ManagerCliente : NetworkBehaviour
     //Metodo publico inizializador
     public void Inicializar(SpawnerModular spawner, Transform punto) 
     { 
-        spawnerOrigen = spawner; puntosSpawnAsignado = punto; 
+        spawnerOrigen = spawner; 
+        puntosSpawnAsignado = punto; 
     }
 
     public override void OnNetworkSpawn() //Esta señal despierta al Cliente cuando el Spawner modualr raliza el parto del cliente en Red
     {
+        base.OnNetworkSpawn();
+
         if (!IsServer) return;
 
         if (motor != null)
         {
             //Suscribe a la señal del motor cuando llegue a un punto
-            motor.OnLlegadaAlObjetivo += AlLlegarAlPunto;
-
-            //Ordeno iniciar la marcha hacia el primer punto
-            IniciarMovimientoAlSiguientePunto();
+            motor.OnLlegadaAlObjetivo += AlLlegarAlObjetivo;
+            IrALaCajaMasCercana();
         }
     }
-
-
     public override void OnNetworkDespawn()
     {
+        base.OnNetworkDespawn();
         if (IsServer && motor != null)
         {
-            motor.OnLlegadaAlObjetivo -= AlLlegarAlPunto;
+            motor.OnLlegadaAlObjetivo -= AlLlegarAlObjetivo;
         }
     }
 
-    private void AlLlegarAlPunto(Transform puntoAlcanzado)
+    private void Awake()
+    {
+
+        if (motor == null)
+            motor = GetComponentInChildren<MotorDeMovimientoModular>();
+
+
+    }
+
+    private void IrALaCajaMasCercana()
+    {
+        Transform cajaCercana = ObtenerPuntoMasCercanoPorTag(tagCaja);
+
+        if (cajaCercana != null)
+        {
+            
+            if (motor != null)
+            {
+                motor.MoverHasta(cajaCercana);
+            }
+            if (spawnerOrigen != null && puntosSpawnAsignado != null)
+            {
+                spawnerOrigen.LiberarPunto(puntosSpawnAsignado);
+                puntosSpawnAsignado = null;
+            }
+
+            
+            
+        }
+        else
+        {
+            Debug.LogWarning($"[ManagerCliente] No se encontró ninguna caja con el Tag '{tagCaja}'.");
+        }
+
+
+    }
+    //Evento al llegar al objetivo actual
+    private void AlLlegarAlObjetivo(Transform puntoAlcanzado)
     {
         if (!IsServer) return;
 
-        //Lógica de Despawn al llegar al ultimo punto del caino, osea, la salida del super
-        if (indicePuntoAcutal >= puntosRuta.Length - 1)
+
+        if (puntoAlcanzado.CompareTag(tagSalida))
         {
-            Debug.Log($"[ManagerCliente] Se ha retirado content@ por su compra en el SuperChino. Despawneo de la red...");
+            Debug.Log("[ManagerCliente] Llegó a la salida. Despawneando de la red...");
             if (NetworkObject != null && NetworkObject.IsSpawned)
             {
-                NetworkObject.Despawn(); //Se ha ido del Super 
+                NetworkObject.Despawn();
             }
-            return;
-            
-
         }
-        //Al llegar a la caja y no tratarce de la salida, se detiene y quedaría en espera
-        esperandoAtencion = true;
-        Debug.Log($"[ManagerCliente] Llegó a {puntoAlcanzado.name}. Esperando atencion...");
+        else if (puntoAlcanzado.CompareTag(tagCaja))
+        {
+            esperandoAtencion = true;
+            Debug.Log($"[ManagerCliente] Llegó a {puntoAlcanzado.name}. Esperando ser atnedid@...");
+        }
     }
 
     //Este sería el metodo para enviar la señal de que el cliente fue atendido
     public void ClienteAtendido()
     {
-        if (!IsServer) return;
+        if (!IsServer || !esperandoAtencion) return;
 
-        //Solo continua el paso si realmetne estaba esperando atencion
-        if (esperandoAtencion)
+        esperandoAtencion = false;
+        Debug.Log("[ManagerCliente] ¡Cliente atendido! Avanza al siguiente punto...");
+
+        Transform salidaCercana = ObtenerPuntoMasCercanoPorTag(tagSalida);
+        if (salidaCercana != null)
         {
-            esperandoAtencion = false;
-            Debug.Log("[ManagerCliente] ¡Cliente atendido! Avanza al siguiente punto...");
-
-            //Calcula el siguiente indice de ruta
-            indicePuntoAcutal = (indicePuntoAcutal + 1) % puntosRuta.Length;
-            IniciarMovimientoAlSiguientePunto();
-
-
+            motor.MoverHasta(salidaCercana);
+        }
+        else
+        {
+            Debug.LogWarning($"[ManagerCliente] No se encontró ninguna salida con el Tag '{tagSalida}'.");
         }
     }
 
-    private void IniciarMovimientoAlSiguientePunto()
+    //Funcion de prevencion para buscar el objeto más cercano al Tag
+    private Transform ObtenerPuntoMasCercanoPorTag(string tagBuscado)
     {
-        if (puntosRuta != null &&
-            puntosRuta.Length > 0 &&
-            indicePuntoAcutal < puntosRuta.Length &&
-            puntosRuta[indicePuntoAcutal] != null)
-        {
-            motor.MoverHasta(puntosRuta[indicePuntoAcutal]); //Avanza hacia caja
+        GameObject[] objetosConTag = GameObject.FindGameObjectsWithTag(tagBuscado);
+        if (objetosConTag.Length == 0) return null;
 
-            //Liberacion del punto de spawn
-            if (indicePuntoAcutal == 0 && spawnerOrigen != null && puntosSpawnAsignado != null)
-            {
-                spawnerOrigen.LiberarPunto(puntosSpawnAsignado);
-                puntosSpawnAsignado = null; //Limpia para asegurar de no liberarlo dos veces
-            }
-
-        }
-
-
+        return objetosConTag
+            .Select(go => go.transform) 
+            .OrderBy(t => Vector2.Distance(transform.position, t.position)) 
+            .FirstOrDefault();
 
     }
 
