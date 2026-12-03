@@ -1,0 +1,111 @@
+/* PANTALLA DE SALA (escena IDCode)
+   Todo esta pensado en una pantalla de 1920x1080 (el script lo achica si la pantalla es mas chica).
+   Reutilice: piso y boton volver de la tienda, tablero/titulo/polaroid/chinche/boton de la votacion. */
+
+/* ---------- FONDO Y TABLERO ---------- */
+.sala-fondo {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    background-image: url("../Sprites/Tienda/piso_tienda.png");
+    -unity-background-scale-mode: scale-and-crop;
+    background-color: rgb(214, 169, 112);
+}
+/* cuadro de 1920x1080 centrado */
+.sala-contenido {
+    position: absolute; width: 1920px; height: 1080px;
+    left: 50%; top: 50%; translate: -50% -50%;
+}
+.sala-tablero { position: absolute; left: 210px; top: 110px; width: 1500px; height: 812px; background-image: url("../Resources/Votacion/tablero.png"); }
+
+.capa   { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.oculto { display: none; }
+
+/* papel blanco del titulo */
+.titulo-papel { position: absolute; left: 650px; top: 150px; width: 620px; height: 100px; background-image: url("../Resources/Votacion/titulo.png"); }
+.titulo-txt   { position: absolute; left: 0; top: 0; width: 100%; height: 100%; font-size: 60px; color: rgb(40, 30, 30); -unity-text-align: middle-center; margin: 0; padding: 0; }
+
+/* sello de volver (arriba a la izquierda) */
+.volver     { position: absolute; left: 40px; top: 30px; width: 130px; height: 130px; background-image: url("../Sprites/Tienda/boton_volver.png"); transition-duration: 0.08s; }
+.volver:active { scale: 0.92 0.92; }
+
+/* chinche roja arriba al medio de cada papel */
+.chinche { position: absolute; width: 46px; height: 46px; left: 50%; margin-left: -23px; top: -8px; background-image: url("../Resources/Votacion/chinche.png"); }
+
+/* ---------- BOTON ROJO (el de VOTAR) ---------- */
+.boton-rojo {
+    width: 380px; height: 64px; margin: 0; padding: 0;
+    background-image: url("../Resources/Votacion/boton.png");
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    -unity-font-definition: url("../Fonts/ZCOOLQingKeHuangYou-Regular SDF.asset");
+    font-size: 44px; color: rgb(255, 250, 240); -unity-text-align: middle-center;
+    transition-property: scale, opacity; transition-duration: 0.08s;
+}
+.boton-rojo:hover    { background-color: rgba(0, 0, 0, 0); }
+.boton-rojo:active   { scale: 0.94 0.94; }
+.boton-rojo:disabled { opacity: 0.55; }
+
+/* ---------- MENU LOBBY: las dos notas ---------- */
+.nota        { position: absolute; width: 600px; height: 470px; background-image: url("../Sprites/Sala/papel_idcode.png"); }
+.nota-crear  { left: 280px;  top: 300px; rotate: 3deg; }
+.nota-unirse { left: 1000px; top: 300px; rotate: -2deg; }
+.nota-titulo { position: absolute; left: 0; top: 55px; width: 100%; height: 90px; font-size: 66px; color: rgb(40, 30, 30); -unity-text-align: middle-center; margin: 0; padding: 0; }
+.nota-texto  { position: absolute; left: 80px; top: 150px; width: 440px; height: 170px; font-size: 40px; color: rgb(90, 70, 70); -unity-text-align: middle-center; white-space: normal; margin: 0; padding: 0; }
+.nota-boton  { position: absolute; left: 110px; top: 345px; }
+
+/* las 6 casillas del codigo */
+.casillas { position: absolute; left: 36px; top: 160px; width: 528px; height: 90px; flex-direction: row; justify-content: space-between; }
+.casilla  {
+    width: 78px; height: 90px; margin: 0; padding: 0;
+    background-color: rgb(255, 255, 255);
+    border-width: 4px; border-color: rgb(40, 30, 30); border-radius: 8px;
+    font-size: 70px; color: rgb(193, 18, 31); -unity-text-align: middle-center;
+}
+.casilla-cursor { border-color: rgb(193, 18, 31); border-bottom-width: 9px; }   /* la casilla donde va la proxima letra */
+
+/* el campo de texto real: invisible pero se puede tocar (opacity no cambia los toques) */
+.input-codigo { position: absolute; left: 36px; top: 160px; width: 528px; height: 90px; margin: 0; padding: 0; opacity: 0; }
+.input-codigo > .unity-text-field__input { flex-grow: 1; height: 100%; margin: 0; }
+
+/* ---------- SALA PANEL: polaroids ---------- */
+.lista-jugadores { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.polaroid { position: absolute; top: 330px; width: 270px; height: 324px; background-image: url("../Resources/Votacion/polaroid.png"); }
+.pol-1 { left: 330px;  rotate: -4deg; }
+.pol-2 { left: 655px;  rotate: 3deg; }
+.pol-3 { left: 980px;  rotate: -2deg; }
+.pol-4 { left: 1305px; rotate: 4deg; }
+
+.pol-foto   { position: absolute; left: 46px; top: 41px; width: 170px; height: 170px; -unity-background-scale-mode: scale-to-fit; }
+.pol-nombre { position: absolute; left: 0; top: 217px; width: 270px; height: 95px; font-size: 38px; color: rgb(35, 45, 110); -unity-text-align: middle-center; margin: 0; padding: 0; }
+.pol-signo  {
+    display: none;
+    position: absolute; left: 25px; top: 35px; width: 213px; height: 183px; margin: 0; padding: 0;
+    background-color: rgb(120, 120, 110);
+    -unity-font-definition: url("../Fonts/ZCOOLQingKeHuangYou-Regular SDF.asset");
+    font-size: 120px; color: rgb(220, 220, 210); -unity-text-align: middle-center;
+}
+/* lugar vacio: foto gris con un signo de pregunta */
+.pol-vacia .pol-signo  { display: flex; }
+.pol-vacia .pol-foto   { display: none; }
+.pol-vacia .pol-nombre { color: rgb(120, 110, 110); }
+
+/* sello verde de LISTO: entra grande y se "estampa" */
+.sello-listo {
+    position: absolute; left: 115px; top: 165px; width: 170px; height: 62px;
+    border-width: 6px; border-color: rgb(40, 140, 60); border-radius: 10px;
+    rotate: -14deg; justify-content: center;
+    transition-property: scale, opacity; transition-duration: 0.18s;
+}
+.sello-oculto { scale: 1.6 1.6; opacity: 0; }
+.sello-txt {
+    margin: 0; padding: 0;
+    -unity-font-definition: url("../Fonts/ZCOOLQingKeHuangYou-Regular SDF.asset");
+    font-size: 44px; color: rgb(40, 140, 60); -unity-text-align: middle-center;
+}
+
+/* botones de abajo (si no sos el host, INICIAR se esconde y LISTO queda solo en el medio) */
+.botones-sala { position: absolute; left: 0; top: 868px; width: 100%; height: 64px; flex-direction: row; justify-content: center; }
+.botones-sala > .boton-rojo { margin-left: 20px; margin-right: 20px; }
+
+/* ---------- POST-IT DE AVISOS ---------- */
+.postit     { position: absolute; left: 610px; top: 955px; width: 700px; height: 100px; background-image: url("../Sprites/Sala/postit.png"); rotate: 1.5deg; }
+.postit-txt { position: absolute; left: 20px; top: 0; right: 20px; height: 100%; font-size: 38px; color: rgb(60, 40, 30); -unity-text-align: middle-center; white-space: normal; margin: 0; padding: 0; }

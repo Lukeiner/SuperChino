@@ -1,0 +1,104 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="Sala.uss" />
+    <!-- Pantalla de entrada a la partida (escena IDCode). Todo esta sobre el tablero de corcho de la votacion.
+         MenuLobby = crear una sala o unirse con un codigo.
+         SalaPanel = la sala, con los 4 jugadores esperando.
+         La logica esta en SalaUI.cs (usa las funciones de red de LobbyConnection, de Lucas). -->
+    <ui:VisualElement name="SalaRoot" class="sala-fondo">
+        <ui:VisualElement name="Contenido" class="sala-contenido" picking-mode="Ignore">
+            <ui:VisualElement name="Tablero" class="sala-tablero" picking-mode="Ignore" />
+
+            <!-- ================= MENU LOBBY ================= -->
+            <ui:VisualElement name="MenuLobby" class="capa" picking-mode="Ignore">
+                <ui:VisualElement class="titulo-papel" picking-mode="Ignore">
+                    <ui:Label text="ENTRAR AL TURNO" class="txt-mano titulo-txt" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="Volver" class="volver" />
+
+                <!-- nota de la izquierda: crear una sala nueva -->
+                <ui:VisualElement name="NotaCrear" class="nota nota-crear">
+                    <ui:Label text="Abrir el local" class="txt-mano nota-titulo" picking-mode="Ignore" />
+                    <ui:Label text="Creas una sala nueva y le pasas el código a tus amigos" class="txt-mano nota-texto" picking-mode="Ignore" />
+                    <ui:Button name="CrearSala" text="CREAR SALA" class="boton-rojo nota-boton" />
+                    <ui:VisualElement class="chinche" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <!-- nota de la derecha: unirse con un codigo -->
+                <ui:VisualElement name="NotaUnirse" class="nota nota-unirse">
+                    <ui:Label text="Tengo un código" class="txt-mano nota-titulo" picking-mode="Ignore" />
+                    <ui:VisualElement name="Casillas" class="casillas" picking-mode="Ignore">
+                        <ui:Label class="txt-mano casilla" picking-mode="Ignore" />
+                        <ui:Label class="txt-mano casilla" picking-mode="Ignore" />
+                        <ui:Label class="txt-mano casilla" picking-mode="Ignore" />
+                        <ui:Label class="txt-mano casilla" picking-mode="Ignore" />
+                        <ui:Label class="txt-mano casilla" picking-mode="Ignore" />
+                        <ui:Label class="txt-mano casilla" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <!-- el campo de texto real esta encima de las casillas pero invisible: al tocarlo se abre el teclado -->
+                    <ui:TextField name="InputCodigo" max-length="6" class="input-codigo" />
+                    <ui:Button name="Unirse" text="UNIRSE" class="boton-rojo nota-boton" />
+                    <ui:VisualElement class="chinche" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- ================= SALA PANEL ================= -->
+            <ui:VisualElement name="SalaPanel" class="capa oculto" picking-mode="Ignore">
+                <ui:VisualElement class="titulo-papel" picking-mode="Ignore">
+                    <ui:Label name="TextoJoinCode" text="SALA ------" class="txt-mano titulo-txt" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="Dejar" class="volver" />
+
+                <ui:VisualElement name="ListaJugadores" class="lista-jugadores" picking-mode="Ignore">
+                    <ui:VisualElement name="Jugador1" class="polaroid pol-1" picking-mode="Ignore">
+                        <ui:VisualElement name="Foto" class="pol-foto" picking-mode="Ignore" />
+                        <ui:Label name="Signo" text="?" class="pol-signo" picking-mode="Ignore" />
+                        <ui:Label name="Nombre" class="txt-mano pol-nombre" picking-mode="Ignore" />
+                        <ui:VisualElement name="SelloListo" class="sello-listo sello-oculto" picking-mode="Ignore">
+                            <ui:Label text="LISTO" class="sello-txt" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="chinche" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="Jugador2" class="polaroid pol-2" picking-mode="Ignore">
+                        <ui:VisualElement name="Foto" class="pol-foto" picking-mode="Ignore" />
+                        <ui:Label name="Signo" text="?" class="pol-signo" picking-mode="Ignore" />
+                        <ui:Label name="Nombre" class="txt-mano pol-nombre" picking-mode="Ignore" />
+                        <ui:VisualElement name="SelloListo" class="sello-listo sello-oculto" picking-mode="Ignore">
+                            <ui:Label text="LISTO" class="sello-txt" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="chinche" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="Jugador3" class="polaroid pol-3" picking-mode="Ignore">
+                        <ui:VisualElement name="Foto" class="pol-foto" picking-mode="Ignore" />
+                        <ui:Label name="Signo" text="?" class="pol-signo" picking-mode="Ignore" />
+                        <ui:Label name="Nombre" class="txt-mano pol-nombre" picking-mode="Ignore" />
+                        <ui:VisualElement name="SelloListo" class="sello-listo sello-oculto" picking-mode="Ignore">
+                            <ui:Label text="LISTO" class="sello-txt" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="chinche" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="Jugador4" class="polaroid pol-4" picking-mode="Ignore">
+                        <ui:VisualElement name="Foto" class="pol-foto" picking-mode="Ignore" />
+                        <ui:Label name="Signo" text="?" class="pol-signo" picking-mode="Ignore" />
+                        <ui:Label name="Nombre" class="txt-mano pol-nombre" picking-mode="Ignore" />
+                        <ui:VisualElement name="SelloListo" class="sello-listo sello-oculto" picking-mode="Ignore">
+                            <ui:Label text="LISTO" class="sello-txt" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="chinche" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="Botones" class="botones-sala" picking-mode="Ignore">
+                    <ui:Button name="Ready" text="ESTOY LISTO" class="boton-rojo" />
+                    <ui:Button name="Iniciar" text="INICIAR" class="boton-rojo" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- post-it de avisos (sirve para las dos pantallas) -->
+            <ui:VisualElement name="PostIt" class="postit oculto" picking-mode="Ignore">
+                <ui:Label name="TextoEstado" class="txt-mano postit-txt" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
