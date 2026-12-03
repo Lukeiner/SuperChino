@@ -13,11 +13,10 @@ public abstract class BaseInteractable : NetworkBehaviour
     [SerializeField] protected Color successColor = Color.green;
     [SerializeField] protected Color failColor = Color.red;
 
-    //Conexion con el spawner PRUEBA
+    //Conexion con el spawner 
     private SpawnerItems spawnerOrigen;
     private Transform miPuntosSpawn;
 
-    
 
     // Sincronización de estado en red[cite: 3]
     public NetworkVariable<bool> isCompleted = new NetworkVariable<bool>(
