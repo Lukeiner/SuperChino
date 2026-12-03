@@ -13,6 +13,12 @@ public abstract class BaseInteractable : NetworkBehaviour
     [SerializeField] protected Color successColor = Color.green;
     [SerializeField] protected Color failColor = Color.red;
 
+    //Conexion con el spawner PRUEBA
+    private SpawnerItems spawnerOrigen;
+    private Transform miPuntosSpawn;
+
+    
+
     // Sincronización de estado en red[cite: 3]
     public NetworkVariable<bool> isCompleted = new NetworkVariable<bool>(
         false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server
@@ -26,6 +32,13 @@ public abstract class BaseInteractable : NetworkBehaviour
     private void Awake()
     {
         if (objectSpriteRenderer == null) objectSpriteRenderer = GetComponent<SpriteRenderer>();
+    }
+
+    //Nuevo metodo para inicializacion
+    public void Inicializar(SpawnerItems spawner, Transform punto)
+    {
+        spawnerOrigen = spawner;
+        miPuntosSpawn = punto;
     }
 
     public override void OnNetworkSpawn()
@@ -65,10 +78,15 @@ public abstract class BaseInteractable : NetworkBehaviour
                 // La tarea es válida. En lugar de cambiar color, la marcamos y destruimos.
                 isCompleted.Value = true;
                 OnInteractionCompletedServer(playerIdentity);
+                        
 
                 if (despawnOnComplete) //Solo destruye si está marcado para despawnear al interactuar
                 {
+                    
                     Debug.Log($"[SERVIDOR] Despawnear {ObjectName}");
+                    spawnerOrigen.LiberarPuntoItem(miPuntosSpawn);//Manda la señal al spawner items
+                                     
+                    
                     // Le decimos a Netcode que borre este objeto de todas las pantallas
                     NetworkObject.Despawn(true);
                 }

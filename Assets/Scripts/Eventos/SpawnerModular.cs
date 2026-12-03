@@ -21,7 +21,7 @@ public class SpawnerModular : NetworkBehaviour
 
         if (!IsServer) return;//Aqui se consulta si es el servidor, si se trat de un cliente lo retournea asi no ejecuta el codico generando caos
 
-        //Seguimos por aca, de ahora en m�s todo esto solo se ejecutara en el Servidor/Host...
+        //Seguimos por aca, de ahora en mas todo esto solo se ejecutara en el Servidor/Host...
 
         puntosLibres = new List<Transform>(puntosSpawn);//Aca cre� una lista din�mica con todos los puntos de spawn que cargamos en el array "puntosSpawn"
 
@@ -46,10 +46,10 @@ public class SpawnerModular : NetworkBehaviour
         Transform puntoElegido = puntosLibres[indiceAleatorioDeSpawn];
 
         GameObject nuevoObjeto = Instantiate(objetoPrefab, puntoElegido.position, puntoElegido.rotation);//Obtengo su netwokobject y lo instancio para que se replique en todos los clientes
-        nuevoObjeto.GetComponent<NetworkObject>().Spawn();//Aqui hacemos que seactulicen en los clientes tambi�n
+        nuevoObjeto.GetComponentInChildren<NetworkObject>().Spawn();//Aqui hacemos que se actulicen en los clientes tambi�n | VER SI REALMENTE ES NECESARIO O ES SALTEABLE
 
         //Manda una señal al manager del Cliente para generar el bucle de spawn de cleintes
-        ManagerCliente cliente = nuevoObjeto.GetComponent<ManagerCliente>();
+        ManagerCliente cliente = nuevoObjeto.GetComponentInChildren<ManagerCliente>();
         if (cliente != null)
         {
             cliente.Inicializar(this, puntoElegido);

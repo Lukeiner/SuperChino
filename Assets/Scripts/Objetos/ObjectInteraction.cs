@@ -26,6 +26,7 @@ public class ObjectInteraction : NetworkBehaviour
     [SerializeField] private Color successColor = Color.green;
     [SerializeField] private Color failColor = Color.red;
 
+        
     public NetworkVariable<bool> isCompleted = new NetworkVariable<bool>(
     false,
         NetworkVariableReadPermission.Everyone,
@@ -101,12 +102,13 @@ public class ObjectInteraction : NetworkBehaviour
 
             // VALIDACIÓN AUTORITATIVA EN EL SERVIDOR
             bool hasValidRole = CanPlayerInteract(playerIdentity);
-
+                        
             if (hasValidRole)
             {
                 // Solo si el servidor confirma que coincide el rol, se completa
                 isCompleted.Value = true;
                 SetColorRpc(successColor);
+                                          
             }
             else
             {
@@ -127,7 +129,7 @@ public class ObjectInteraction : NetworkBehaviour
             objectSpriteRenderer.color = targetColor;
         }
     }
-    private void NotifyInteractionRpc(string taskName, ulong playerId)
+    private void NotifyInteractionRpc(string taskName, ulong playerId) //Toda esta funcion aparece apagada y más arriba tengo un NotifyInteractionRpc que junto con este
     {
         Debug.Log($"<color=cyan>[RED]:</color> El jugador {playerId} completó la tarea en '{taskName}'.");
     }

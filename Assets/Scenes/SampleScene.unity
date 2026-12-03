@@ -1580,7 +1580,7 @@ GameObject:
   m_Component:
   - component: {fileID: 262019994}
   m_Layer: 0
-  m_Name: reponibleSpawn (10)
+  m_Name: charcoSpawn 10
   m_TagString: Untagged
   m_Icon: {fileID: 419385456094870383, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -1611,7 +1611,7 @@ GameObject:
   m_Component:
   - component: {fileID: 268686021}
   m_Layer: 0
-  m_Name: reponibleSpawn (5)
+  m_Name: charcoSpawn 5
   m_TagString: Untagged
   m_Icon: {fileID: 419385456094870383, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -2009,7 +2009,7 @@ GameObject:
   m_Component:
   - component: {fileID: 479308095}
   m_Layer: 0
-  m_Name: reponibleSpawn (12)
+  m_Name: charcoSpawn 12
   m_TagString: Untagged
   m_Icon: {fileID: 419385456094870383, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -2786,12 +2786,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 790221004}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 47c66c7061d11e440b2fa110c48270e7, type: 3}
+  m_Script: {fileID: 11500000, guid: 0f9d7704f4e0bb04f9fe5ff4373e3506, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpawnerModular
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnerObjetosSaglados
   ShowTopMostFoldoutHeaderGroup: 1
-  objetoPrefab: {fileID: 6186105511948810956, guid: b4b72263fe9e5144cb1015e84413ad76, type: 3}
-  puntosSpawn:
+  objetoSagladoPrefab: {fileID: 6186105511948810956, guid: b4b72263fe9e5144cb1015e84413ad76, type: 3}
+  puntosDeSpawnSaglados:
   - {fileID: 2065752509}
   - {fileID: 1677740944}
   - {fileID: 2111323493}
@@ -2799,9 +2799,13 @@ MonoBehaviour:
   - {fileID: 127910000}
   - {fileID: 713451769}
   - {fileID: 848961898}
-  cantidadAlIniciar: 0
-  limiteMaxDeObjetosEnEscena: 5
-  tiempoDeEsperaDeSpawn: 0
+  cantidadASpawnear: 5
+  spritesObjetosSaglados:
+  - {fileID: 1990966085393343259, guid: 78fbf459e1d198743a5ec7f9e49540f5, type: 3}
+  - {fileID: -1495734539988488806, guid: 67bb4884780616249839c85a12b63635, type: 3}
+  - {fileID: -9020500775623614678, guid: d72b973c3397a1b4eae13ba7c4d81b1c, type: 3}
+  - {fileID: -5075373584232630967, guid: 9eb7f380e085ae243ae75d2f5c56bdb1, type: 3}
+  - {fileID: 2743607547569096794, guid: d14da2860e2b1b449ad3edda50d739f4, type: 3}
 --- !u!1 &794596180
 GameObject:
   m_ObjectHideFlags: 0
@@ -2916,12 +2920,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 795481292}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 47c66c7061d11e440b2fa110c48270e7, type: 3}
+  m_Script: {fileID: 11500000, guid: bac558088de1521478e523bf934eaf23, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpawnerModular
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnerItems
   ShowTopMostFoldoutHeaderGroup: 1
-  objetoPrefab: {fileID: 6464042071699567167, guid: c27f44933a2ebef44a83e14ea21505ba, type: 3}
-  puntosSpawn:
+  itemPrefab: {fileID: 6464042071699567167, guid: c27f44933a2ebef44a83e14ea21505ba, type: 3}
+  puntosDeItemsSpawn:
   - {fileID: 2081883175}
   - {fileID: 2059064263}
   - {fileID: 1142192304}
@@ -2936,9 +2940,9 @@ MonoBehaviour:
   - {fileID: 2037723874}
   - {fileID: 1045290200}
   - {fileID: 2055802050}
-  cantidadAlIniciar: 3
-  limiteMaxDeObjetosEnEscena: 13
-  tiempoDeEsperaDeSpawn: 3
+  cantidadDeItemsAlIniciar: 4
+  limiteMaxDeItemsEnEscena: 14
+  tiempoDeEsperaDeSpawnDeItems: 8
 --- !u!1 &848961897
 GameObject:
   m_ObjectHideFlags: 0
@@ -3042,7 +3046,7 @@ GameObject:
   m_Component:
   - component: {fileID: 954496215}
   m_Layer: 0
-  m_Name: reponibleSpawn (6)
+  m_Name: charcoSpawn 6
   m_TagString: Untagged
   m_Icon: {fileID: 419385456094870383, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -3475,7 +3479,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1069130787}
   m_Layer: 0
-  m_Name: reponibleSpawn
+  m_Name: charcoSpawn
   m_TagString: Untagged
   m_Icon: {fileID: 419385456094870383, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -3965,7 +3969,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1205464424}
   m_Layer: 0
-  m_Name: reponibleSpawn (7)
+  m_Name: charcoSpawn 7
   m_TagString: Untagged
   m_Icon: {fileID: 419385456094870383, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -5653,7 +5657,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1599595049}
   m_Layer: 0
-  m_Name: reponibleSpawn (13)
+  m_Name: charcoSpawn 13
   m_TagString: Untagged
   m_Icon: {fileID: 419385456094870383, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -5961,7 +5965,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1676768156}
   - component: {fileID: 1676768155}
-  - component: {fileID: 1676768154}
+  - component: {fileID: 1676768157}
   m_Layer: 0
   m_Name: PuntosSpawnCharcos
   m_TagString: Untagged
@@ -5969,38 +5973,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1676768154
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1676768153}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 47c66c7061d11e440b2fa110c48270e7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpawnerModular
-  ShowTopMostFoldoutHeaderGroup: 1
-  objetoPrefab: {fileID: 6464042071699567167, guid: 74a00affc4897774e871d75c153605b3, type: 3}
-  puntosSpawn:
-  - {fileID: 1069130787}
-  - {fileID: 2020395418}
-  - {fileID: 1987555426}
-  - {fileID: 1831742423}
-  - {fileID: 1695826119}
-  - {fileID: 268686021}
-  - {fileID: 954496215}
-  - {fileID: 1205464424}
-  - {fileID: 2129748577}
-  - {fileID: 1866002145}
-  - {fileID: 262019994}
-  - {fileID: 1738264905}
-  - {fileID: 479308095}
-  - {fileID: 1599595049}
-  cantidadAlIniciar: 3
-  limiteMaxDeObjetosEnEscena: 13
-  tiempoDeEsperaDeSpawn: 15
 --- !u!114 &1676768155
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6057,6 +6029,38 @@ Transform:
   - {fileID: 1599595049}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1676768157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1676768153}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bac558088de1521478e523bf934eaf23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnerItems
+  ShowTopMostFoldoutHeaderGroup: 1
+  itemPrefab: {fileID: 6464042071699567167, guid: 74a00affc4897774e871d75c153605b3, type: 3}
+  puntosDeItemsSpawn:
+  - {fileID: 1069130787}
+  - {fileID: 2020395418}
+  - {fileID: 1987555426}
+  - {fileID: 1831742423}
+  - {fileID: 1695826119}
+  - {fileID: 268686021}
+  - {fileID: 954496215}
+  - {fileID: 1205464424}
+  - {fileID: 2129748577}
+  - {fileID: 1866002145}
+  - {fileID: 262019994}
+  - {fileID: 1738264905}
+  - {fileID: 479308095}
+  - {fileID: 1599595049}
+  cantidadDeItemsAlIniciar: 4
+  limiteMaxDeItemsEnEscena: 14
+  tiempoDeEsperaDeSpawnDeItems: 8
 --- !u!1 &1677740943
 GameObject:
   m_ObjectHideFlags: 0
@@ -6129,7 +6133,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1695826119}
   m_Layer: 0
-  m_Name: reponibleSpawn (4)
+  m_Name: charcoSpawn 4
   m_TagString: Untagged
   m_Icon: {fileID: 419385456094870383, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -6585,7 +6589,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1738264905}
   m_Layer: 0
-  m_Name: reponibleSpawn (11)
+  m_Name: charcoSpawn 11
   m_TagString: Untagged
   m_Icon: {fileID: 419385456094870383, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -7121,7 +7125,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1831742423}
   m_Layer: 0
-  m_Name: reponibleSpawn (3)
+  m_Name: charcoSpawn 3
   m_TagString: Untagged
   m_Icon: {fileID: 419385456094870383, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -7152,7 +7156,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1866002145}
   m_Layer: 0
-  m_Name: reponibleSpawn (9)
+  m_Name: charcoSpawn 9
   m_TagString: Untagged
   m_Icon: {fileID: 419385456094870383, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -7360,17 +7364,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 1884017632}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 47c66c7061d11e440b2fa110c48270e7, type: 3}
+  m_Script: {fileID: 11500000, guid: bac558088de1521478e523bf934eaf23, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpawnerModular
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnerItems
   ShowTopMostFoldoutHeaderGroup: 1
-  objetoPrefab: {fileID: 6464042071699567167, guid: c27f44933a2ebef44a83e14ea21505ba, type: 3}
-  puntosSpawn:
+  itemPrefab: {fileID: 6464042071699567167, guid: c27f44933a2ebef44a83e14ea21505ba, type: 3}
+  puntosDeItemsSpawn:
   - {fileID: 1448493498}
   - {fileID: 1905398856}
-  cantidadAlIniciar: 1
-  limiteMaxDeObjetosEnEscena: 2
-  tiempoDeEsperaDeSpawn: 5
+  cantidadDeItemsAlIniciar: 1
+  limiteMaxDeItemsEnEscena: 2
+  tiempoDeEsperaDeSpawnDeItems: 5
 --- !u!1 &1905398855
 GameObject:
   m_ObjectHideFlags: 0
@@ -7449,7 +7453,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1987555426}
   m_Layer: 0
-  m_Name: reponibleSpawn (2)
+  m_Name: charcoSpawn 3
   m_TagString: Untagged
   m_Icon: {fileID: 419385456094870383, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -7480,7 +7484,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2020395418}
   m_Layer: 0
-  m_Name: reponibleSpawn (1)
+  m_Name: charcoSpawn 2
   m_TagString: Untagged
   m_Icon: {fileID: 419385456094870383, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -8078,7 +8082,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2129748577}
   m_Layer: 0
-  m_Name: reponibleSpawn (8)
+  m_Name: charcoSpawn 8
   m_TagString: Untagged
   m_Icon: {fileID: 419385456094870383, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
