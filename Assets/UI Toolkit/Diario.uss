@@ -21,6 +21,9 @@
 /* La imagen cambia con una clase (la pone DiarioUI.cs) */
 .hoja-victoria { background-image: url("../Sprites/Diario/hoja_victoria.png"); }
 .hoja-derrota  { background-image: url("../Sprites/Diario/hoja_derrota.png"); }
+/* las del ladron: EL CHORRO */
+.hoja-ladron-gana   { background-image: url("../Sprites/Diario/hoja_ladron_gana.png"); }
+.hoja-ladron-pierde { background-image: url("../Sprites/Diario/hoja_ladron_pierde.png"); }
 
 .boton-volver {
     position: absolute;

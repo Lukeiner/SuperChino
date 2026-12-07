@@ -112,13 +112,16 @@ public class VotingUI : MonoBehaviour
     public void OcultarEliminado()
     {
         if (eliminatedPanel != null) eliminatedPanel.SetActive(false);
+        if (CartaDespidoUI.Instance != null) CartaDespidoUI.Instance.Ocultar();
     }
 
     public void ShowEliminatedGameOver()
     {
         isEliminated = true;
         CloseVotingPanel();
-        if (eliminatedPanel != null) eliminatedPanel.SetActive(true);
+        // la carta de despido nueva (UI Toolkit). Si no esta, se usa el panel viejo.
+        if (CartaDespidoUI.Instance != null) CartaDespidoUI.Instance.Mostrar();
+        else if (eliminatedPanel != null) eliminatedPanel.SetActive(true);
     }
 
 }
