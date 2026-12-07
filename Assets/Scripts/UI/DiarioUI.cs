@@ -79,8 +79,12 @@ public class DiarioUI : MonoBehaviour
         if (VotingUI.Instance != null) VotingUI.Instance.OcultarEliminado();
 
         // la imagen del diario cambia por clase de USS (Diario.uss)
-        hoja.EnableInClassList("hoja-victoria", victoria);
-        hoja.EnableInClassList("hoja-derrota", !victoria);
+        // los empleados ven EL DIARIO y el ladron ve EL CHORRO (su propio diario)
+        bool soyLadron = SoyLadron();
+        hoja.EnableInClassList("hoja-victoria", victoria && !soyLadron);
+        hoja.EnableInClassList("hoja-derrota", !victoria && !soyLadron);
+        hoja.EnableInClassList("hoja-ladron-pierde", victoria && soyLadron);   // ganaron los empleados: te agarraron
+        hoja.EnableInClassList("hoja-ladron-gana", !victoria && soyLadron);    // gano el ladron: golpe perfecto
 
         inclinacionFinal = victoria ? InclinacionVictoria : InclinacionDerrota;
         root.style.display = DisplayStyle.Flex;
@@ -92,6 +96,15 @@ public class DiarioUI : MonoBehaviour
         animando = true;
         esperandoBoton = true;
         AplicarPose(0f);
+    }
+
+    // se fija si el jugador de este celular es el ladron (no es de red: lee lo que ya tiene el celular)
+    private static bool SoyLadron()
+    {
+        var nm = NetworkManager.Singleton;
+        if (nm == null || nm.LocalClient == null || nm.LocalClient.PlayerObject == null) return false;
+        PlayerIdentity yo = nm.LocalClient.PlayerObject.GetComponent<PlayerIdentity>();
+        return yo != null && yo.IsLadron();
     }
 
     public void Ocultar()
